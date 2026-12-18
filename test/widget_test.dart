@@ -1,18 +1,23 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// ignore_for_file: avoid_relative_lib_imports
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:user_profile_card/main.dart' as app;
+import '../lib/main.dart';
 
 void main() {
-  testWidgets('App launches smoke test', (WidgetTester tester) async {
-    app.main();
-    await tester.pump();
+  testWidgets('Profile card works in portrait and landscape', (WidgetTester tester) async {
+    tester.view.devicePixelRatio = 1.0;
 
+    tester.view.physicalSize = Size(320, 640);
+    await tester.pumpWidget(buildProfileApp());
+    expect(find.text('Jan'), findsOneWidget);
     expect(tester.takeException(), isNull);
+
+    tester.view.physicalSize = Size(640, 320);
+    await tester.pumpAndSettle();
+    expect(find.text('Follow'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    addTearDown(tester.view.reset);
   });
 }
