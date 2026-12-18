@@ -1,17 +1,11 @@
-# user_profile_card
+Tasks:
 
-A new Flutter project.
+Task 1: Design a simple Flutter UI using basic widgets like Container, Row, and Column to understand layout principles.
 
-## Getting Started
+Task 2: Implement a Flutter layout that adapts to different screen sizes using the Expanded and Flexible widgets.
 
-This project is a starting point for a Flutter application.
+Task 3: Test your Flutter UI on various devices and orientations to ensure consistent appearance and functionality.
 
-A few resources to get you started if this is your first Flutter project:
+Output:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+<img width="3828" height="2007" alt="Digital_profil_card" src="https://github.com/user-attachments/assets/2748e370-1fa2-47c9-b197-ddd3caf9df90" />
