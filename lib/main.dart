@@ -1,78 +1,90 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(
-    MaterialApp(
-      home: Scaffold(
-        body: Center(
+  runApp(buildProfileApp());
+}
+
+Widget buildProfileApp() {
+  return MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: Scaffold(
+      backgroundColor: Colors.grey[300],
+      body: Center(
+        child: SingleChildScrollView(
           child: Container(
-            width: 300,
-            padding: const EdgeInsets.all(20),
+            constraints: BoxConstraints(maxWidth: 400),
+            margin: EdgeInsets.all(16),
+            padding: EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              boxShadow: const [
-                BoxShadow(color: Colors.black26, blurRadius: 10),
-              ],
+              boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 10)],
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Row(
                   children: [
-                    const CircleAvatar(
+                    CircleAvatar(
                       radius: 32,
                       backgroundColor: Colors.indigo,
-                      child: Icon(
-                        Icons.person,
-                        color: Colors.white,
-                        size: 36,
-                      ),
+                      child: Icon(Icons.person, color: Colors.white, size: 36),
                     ),
-                    const SizedBox(width: 16),
-                    const Expanded(
+                    SizedBox(width: 16),
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'Jan',
-                            style: TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  'Jan',
+                                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              SizedBox(width: 4),
+                              Icon(Icons.verified, color: Colors.blue, size: 18),
+                            ],
                           ),
                           Text(
                             'Computer Science Student',
                             style: TextStyle(color: Colors.grey),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ],
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
-                const Divider(),
-                const SizedBox(height: 8),
+                SizedBox(height: 16),
+                Divider(),
+                SizedBox(height: 8),
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    Column(
-                      children: const [
-                        Text('42', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('Posts'),
-                      ],
+                    Expanded(
+                      child: Column(children: [Text('42', style: TextStyle(fontWeight: FontWeight.bold)), Text('Posts')]),
                     ),
-                    Column(
-                      children: const [
-                        Text('1.2k', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('Followers'),
-                      ],
+                    Expanded(
+                      child: Column(children: [Text('1.2k', style: TextStyle(fontWeight: FontWeight.bold)), Text('Followers')]),
                     ),
-                    Column(
-                      children: const [
-                        Text('180', style: TextStyle(fontWeight: FontWeight.bold)),
-                        Text('Following'),
-                      ],
+                    Expanded(
+                      child: Column(children: [Text('180', style: TextStyle(fontWeight: FontWeight.bold)), Text('Following')]),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: ElevatedButton(onPressed: () {}, child: Text('Follow')),
+                    ),
+                    SizedBox(width: 8),
+                    Expanded(
+                      flex: 2,
+                      child: OutlinedButton(onPressed: () {}, child: Text('Message')),
                     ),
                   ],
                 ),
